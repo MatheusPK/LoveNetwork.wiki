@@ -10,8 +10,26 @@ A biblioteca é destinada a desenvolvedores de jogos que possuam conhecimento b�
 Nota: A LoveNetwork é uma solução específica para o LÖVE 2D e só funciona dentro desse contexto.
 
 ## Visão de Projeto
-### Cenário Positivo 1
-### Cenário Positivo 2
+### Cenário Positivo 1: Conexão bem-sucedida entre cliente e servidor
+João, um desenvolvedor iniciante em redes, está criando um jogo multiplayer simples em Love2D. Ele decide usar o LoveNetwork para gerenciar as conexões. Primeiro, João configura um servidor que aceita conexões na porta 12345 e define um callback para imprimir mensagens recebidas. Em seguida, cria um cliente que se conecta ao servidor e envia a mensagem: "Olá, servidor!".
+
+Ao executar o jogo, João vê no console do servidor:
+```Olá, servidor!```
+
+Satisfeito com o resultado, João adiciona a funcionalidade de enviar mensagens do servidor de volta ao cliente, consolidando a comunicação bidirecional.
+
+### Cenário Positivo 2: Uso de schemes para comunicação estruturada
+Ana está desenvolvendo um jogo de estratégia em tempo real e precisa transmitir coordenadas e nomes de unidades entre clientes e o servidor. Ela descobre que o LoveNetwork tem suporte para schemes e decide utilizá-los para estruturar os dados.
+
+Ana cria um scheme com campos x, y, e unit_name no cliente e o utiliza para serializar os dados { x = 15, y = 30, unit_name = "Cavaleiro" }. O servidor recebe os dados serializados, desserializa-os e os exibe no console:
+```
+Unidade recebida:
+x = 15  
+y = 30  
+unit_name = Cavaleiro
+```
+Com isso, Ana garante que a comunicação seja segura e padronizada, mesmo em cenários complexos.
+
 ### Cenário Negativo 2
 ### Cenário Negativo 2
 ## Documentação Técnica do Projeto
@@ -45,3 +63,45 @@ Dados e Semântica
 	• Os dados enviados entre clientes e servidores são serializados em objetos estruturados, garantindo interoperabilidade e integridade.
 	• Eventos como “conexão estabelecida” ou “dados recebidos” são representados por callbacks personalizados.
 ## Manual de Utilização para Usuários Contemplados
+
+```
+{ 
+  Guia de Instruções:
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para criar um servidor faça:
+  Passo 1: importe a biblioteca
+  Passo 2: inicialize o objeto do servidor  
+ 
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para criar um cliente faça:
+  Passo 1: importe a biblioteca
+  Passo 2: inicialize o objeto do servidor 
+ 
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para criar um scheme faça:
+  Passo 1: importe a biblioteca
+  Passo 2: inicialize o objeto do servidor 
+   
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para receber uma mensagem no servidor faça:
+  Passo 1: importe a biblioteca
+  Passo 2: inicialize o objeto do servidor 
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para receber uma mensagem no cliente faça:
+  Passo 1: importe a biblioteca
+  Passo 2: inicialize o objeto do servidor      
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para enviar uma mensagem do cliente para o servidor faça:
+  Passo 1: importe a biblioteca
+  Passo 2: inicialize o objeto do servidor   
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para enviar uma mensagem do servidor para os clientes conectados faça:
+  Passo 1: importe a biblioteca
+  Passo 2: inicialize o objeto do servidor   
+}
+
+
+```    
