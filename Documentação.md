@@ -10,5 +10,9 @@ A biblioteca é destinada a desenvolvedores de jogos que possuam conhecimento b�
 Nota: A LoveNetwork é uma solução específica para o LÖVE 2D e só funciona dentro desse contexto.
 
 ## Visão de Projeto
+### Cenário Positivo 1
+### Cenário Positivo 2
+### Cenário Negativo 2
+### Cenário Negativo 2
 ## Documentação Técnica do Projeto
 ## Manual de Utilização para Usuários Contemplados
