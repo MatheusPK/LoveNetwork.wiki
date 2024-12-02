@@ -30,8 +30,22 @@ unit_name = Cavaleiro
 ```
 Com isso, Ana garante que a comunicação seja segura e padronizada, mesmo em cenários complexos.
 
-### Cenário Negativo 2
-### Cenário Negativo 2
+### Cenário Negativo 1: Falha na conexão devido a uma porta errada
+Lucas, um estudante de jogos, está tentando conectar seu cliente ao servidor. Ele inicializa o servidor na porta 12345, mas acidentalmente configura o cliente para se conectar à porta 54321. Ao executar o jogo, o cliente não consegue estabelecer a conexão e exibe um erro:
+
+```Erro: Não foi possível conectar ao servidor na porta 54321```
+
+Lucas percebe o engano ao revisar o código e corrige a porta no cliente. Após o ajuste, a conexão é estabelecida corretamente, e o jogo funciona como esperado.
+
+### Cenário Negativo 2: Dados inconsistentes com o scheme
+Clara está desenvolvendo um jogo de plataforma multiplayer. Para enviar informações sobre os personagens, ela define um scheme com campos x, y, e name. No entanto, ao testar o jogo, o cliente envia dados que não seguem o esquema: { x = "esquerda", y = 10, name = 123 }.
+
+No servidor, o callback para processar a mensagem falha ao tentar desserializar os dados, resultando em um erro:
+
+```Erro: Os tipos dos campos não correspondem ao esquema definido```
+
+Clara corrige o problema implementando uma validação dos dados no cliente antes de enviá-los e adicionando um tratamento de erros no servidor para ignorar mensagens inválidas, evitando que o jogo pare de funcionar.
+
 ## Documentação Técnica do Projeto
 ### Especificação de requisitos funcionais e não-funcionais do sotware
 Requisitos Funcionais
