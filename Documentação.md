@@ -31,4 +31,17 @@ Requisitos Não-Funcionais
 	3. Ser compatível exclusivamente com o framework LÖVE 2D.
 	4. Documentação detalhada para desenvolvedores com exemplos práticos.
 	5. Código organizado e modular para fácil manutenção e extensibilidade.
+
+### Descrição ou Modelo de Arquitetura, Dados e Semântica
+
+Arquitetura
+
+	• Client: Lida com as conexões ao servidor, gerenciamento de eventos de rede e envio de dados.
+	• Server: Responsável por aceitar conexões, monitorar os clientes conectados e processar os dados recebidos.
+
+Dados e Semântica
+
+	• Comunicação é feita via sockets UDP, otimizando a troca de dados com baixa sobrecarga.
+	• Os dados enviados entre clientes e servidores são serializados em objetos estruturados, garantindo interoperabilidade e integridade.
+	• Eventos como “conexão estabelecida” ou “dados recebidos” são representados por callbacks personalizados.
 ## Manual de Utilização para Usuários Contemplados
