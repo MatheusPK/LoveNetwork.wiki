@@ -8,3 +8,7 @@ Com ferramentas intuitivas, a LoveNetwork permite criar servidores e clientes de
 A biblioteca é destinada a desenvolvedores de jogos que possuam conhecimento básico em redes, incluindo arquitetura de redes e protocolos de comunicação, além de familiaridade com o LÖVE 2D. Como lidar com redes pode ser desafiador, a LoveNetwork atua como um facilitador, reduzindo a complexidade sem comprometer a flexibilidade.
 
 Nota: A LoveNetwork é uma solução específica para o LÖVE 2D e só funciona dentro desse contexto.
+
+## Visão de Projeto
+## Documentação Técnica do Projeto
+## Manual de Utilização para Usuários Contemplados
