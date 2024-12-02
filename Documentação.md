@@ -15,4 +15,20 @@ Nota: A LoveNetwork é uma solução específica para o LÖVE 2D e só funciona 
 ### Cenário Negativo 2
 ### Cenário Negativo 2
 ## Documentação Técnica do Projeto
+### Especificação de requisitos funcionais e não-funcionais do sotware
+Requisitos Funcionais
+
+	1. Permitir a criação de servidores em rede para jogos desenvolvidos no framework LÖVE 2D.
+	2. Facilitar o gerenciamento de conexões entre clientes e servidores.
+	3. Implementar comunicação bidirecional utilizando sockets UDP.
+	4. Oferecer suporte à serialização e desserialização de objetos para troca de dados.
+	5. Simplificar a implementação de lógica de rede com uma API intuitiva e modular.
+
+Requisitos Não-Funcionais
+
+	1. Garantir baixa latência nas operações de comunicação.
+	2. Manter alta performance mesmo com múltiplos clientes conectados.
+	3. Ser compatível exclusivamente com o framework LÖVE 2D.
+	4. Documentação detalhada para desenvolvedores com exemplos práticos.
+	5. Código organizado e modular para fácil manutenção e extensibilidade.
 ## Manual de Utilização para Usuários Contemplados
