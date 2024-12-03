@@ -99,13 +99,52 @@ Dados e Semântica
  
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   Para criar um scheme faça:
-  Passo 1: importe a biblioteca
-  Passo 2: inicialize o objeto do servidor 
+  Passo 1: Criar uma tabela no seguinte formato
+    `
+     SCHEME = {
+      {key = "nomeDoCampo", type = "tipoDoCampo", scheme = "opcional", size = "opcional"},
+      {…},
+      {…}
+     }
+    `
+
+   Cada elemento dentro do "scheme" representa um campo específico e suas características associadas. A propriedade "key" indica o nome do 
+   campo, "type" define o tipo de dado que o campo deve conter (como integer, float, string ou table), "scheme" é opcional e pode ser usado 
+   para campos do tipo "table", especificando um esquema adicional para interpretar o conteúdo dessa tabela, e "size" é opcional e usado para 
+   limitar o tamanho de campos do tipo 'string'. Em resumo, esse 'scheme' fornece uma estrutura flexível para a interpretação consistente de 
+   dados em uma tabela, independentemente do tipo ou formato específico desses dados.
+
+   Exemplo de schemes:
+   `
+    INPUT_KEY = {
+     {key = "key", type = "string", size = 5}
+    }
+
+    INPUT = {
+     {key = "keys", type = "table", scheme = "INPUT_KEY"},
+     {key = "dt", type = "float"},
+     {key = "rotation", type = "float"}
+    }
+   ` 
    
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   Para receber uma mensagem no servidor faça:
   Passo 1: importe a biblioteca
   Passo 2: inicialize o objeto do servidor 
+  Passo 3: crie um scheme
+  Passo 4: registre o scheme no servidor com os parâmetros (NomeEvento, TabelaSchemeCriada)
+  `server:registerScheme('Movimentacao', schemeMovimentacao)`
+
+  Passo 5: defina um callback para essa mensagem no servidor
+  `server:onReceive('Movimentacao', function(data, client)
+     print(data)
+   end`
+
+  Passo 6: ative o servidor
+  `function love.update(dt)
+    server:update(dt)
+   end`
+
 
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   Para receber uma mensagem no cliente faça:
@@ -121,6 +160,7 @@ Dados e Semântica
   Para enviar uma mensagem do servidor para os clientes conectados faça:
   Passo 1: importe a biblioteca
   Passo 2: inicialize o objeto do servidor   
+  
 }
 
 
