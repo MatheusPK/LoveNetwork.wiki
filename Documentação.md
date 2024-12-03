@@ -84,12 +84,18 @@ Dados e Semântica
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   Para criar um servidor faça:
   Passo 1: importe a biblioteca
-  Passo 2: inicialize o objeto do servidor  
+  `local loveNetwork = require('LoveNetwork')`
+
+  Passo 2: inicialize o objeto do servidor passando os parâmetros (ip, porta, taxaDeAtualizaçãoServidorPorSegundo)
+  `local server = loveNetwork:newServer('192.168.0.1', '12345', 10)`
  
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   Para criar um cliente faça:
   Passo 1: importe a biblioteca
-  Passo 2: inicialize o objeto do servidor 
+  `local loveNetwork = require('LoveNetwork')`
+
+  Passo 2: inicialize o objeto do servidor passando os parâmetros (ipServidor, porta, identificadorClient)
+  `local client = loveNetwork:newClient('192.168.0.1', '12345', 'meuIdCliente')`
  
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   Para criar um scheme faça:
