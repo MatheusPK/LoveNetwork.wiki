@@ -126,58 +126,84 @@ Dados e Semântica
      {key = "rotation", type = "float"}
     }
    ` 
-   
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  Para receber uma mensagem no servidor faça:
-  Passo 1: importe a biblioteca
-  Passo 2: inicialize o objeto do servidor 
-  Passo 3: crie um scheme
-  Passo 4: registre o scheme no servidor com os parâmetros (nomeEvento, tabelaSchemeCriada)
-  `server:registerScheme('movimentacao', schemeMovimentacao)`
-
-  Passo 5: defina um callback para essa mensagem no servidor
-  `server:onReceive('movimentacao', function(data, client)
-     print(data)
-   end`
-
-  Passo 6: ative o servidor
-  `function love.update(dt)
-    server:update(dt)
-   end`
-
 
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  Para receber uma mensagem no cliente faça:
+  Para fazer o setup do cliente:
   Passo 1: importe a biblioteca
-  Passo 2: inicialize o objeto do cliente 
-  Passo 3: crie um scheme
-  Passo 4: registre o scheme no cliente com os parâmetros (nomeEvento, tabelaSchemeCriada)
-  `client:registerScheme('movimentacao', schemeMovimentacao)`
 
-  Passo 5: defina um callback para essa mensagem no servidor, pkg é uma tabela com o conteúdo da mensagem
-  `client:onReceive('movimentacao', function(pkg)
-     print(pkg.content)
-   end`
+  Passo 2: inicialize o objeto do cliente
 
-  Passo 6: ative o cliente
+  Passo 3: Registre um scheme para o evento 'w', voce deve deixar esse scheme no mesmo formato do registrado no servidor.
+  `client:registerScheme('w', schemeWorldState)`
+
+  Passo 4: Defina uma função de callback para o evento 'w', essa função que ira ser chamada quando o servidor enviar uma mensagem.
+  `client:registerScheme('w', schemeWorldState)`
+
+  Passo 5: Conecte-se ao servidor
+  `client:connect()`
+
+  Passo 6: Registre scheme para enviar mensagens personalizadas para o servidor, lembrando que o scheme deve ser igual ao do servidor
+
+  Passo 7:
   `function love.update(dt)
     client:update(dt)
    end`
-
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  Para enviar uma mensagem do cliente para o servidor faça:
-  Passo 1: importe a biblioteca
-  Passo 2: inicialize o objeto do cliente
-  Passo 3: Envie a mensagem para o servidor com os seguintes parâmetros (nomeEvento, mensagem)
-   `client:send('moviementacao', mensagem)``
   
   Um detalhe importante é que para o servidor interpretar a sua mensagem, ela deve estar devidamente registrada como um scheme nos dois lados, cliente e servidor.
 
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  Para enviar uma mensagem do servidor para os clientes conectados faça:
-  Passo 1: importe a biblioteca
-  Passo 2: inicialize o objeto do servidor   
-  
+  Para receber uma mensagem no cliente faça:
+  Passo 1: Setup do cliente
+
+  Passo 2: Crie um scheme
+
+  Passo 3: Registre o scheme no cliente com os parâmetros (nomeEvento, tabelaSchemeCriada)
+  `client:registerScheme('movimentacao', schemeMovimentacao)`
+
+  Passo 4: Defina um callback para essa mensagem no servidor, pkg é uma tabela com o conteúdo da mensagem
+  `client:onReceive('movimentacao', function(pkg)
+     print(pkg.content)
+   end`
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para fazer o setup do servidor:
+  Passo 1: Importe a biblioteca
+
+  Passo 2: Inicialize o objeto do servidor 
+
+  Passo 3: Registre um scheme vazio para o evento 'c', ele é utilizado para salvar as referencias dos clientes conectados
+  `server:registerScheme('c', {})`
+
+  Passo 4: Registre um scheme para o evento 'w', voce pode deixar esse scheme em qualquer formato, ele serve para mapear o estado do mundo do seu jogo e ele é enviado para todos os clientes conectados no servidor.
+  `server:registerScheme('w', schemeWorldState)`
+
+  Passo 5: Implemente a função `renderWorldState`, essa função deve retornar uma tabela no formato da scheme do evento 'w'
+    `server.renderWorldState = function()
+         return {playerCount = 10, zombiesAlive = 20}
+    end`
+
+  Passo 6: Com isso feito, a biblioteca irá enviar periodicamente o estado do mundo para os clientes conectados.
+
+  Passo 7: Registre outros schemes para receber diferentes tipos de mensagens, lembrando que o scheme deve ser igual ao do cliente
+
+  Passo 8: Ative o servidor
+  `function love.update(dt)
+    server:update(dt)
+   end`
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para receber uma mensagem no servidor faça:
+  Passo 1: Setup do servidor
+
+  Passo 2: crie um scheme
+
+  Passo 3: registre o scheme no servidor com os parâmetros (nomeEvento, tabelaSchemeCriada)
+  `server:registerScheme('movimentacao', schemeMovimentacao)`
+
+  Passo 4: defina um callback para essa mensagem no servidor
+  `server:onReceive('movimentacao', function(data, client)
+     print(data)
+   end`
 }
 
 
