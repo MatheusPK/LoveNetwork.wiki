@@ -132,11 +132,11 @@ Dados e Semântica
   Passo 1: importe a biblioteca
   Passo 2: inicialize o objeto do servidor 
   Passo 3: crie um scheme
-  Passo 4: registre o scheme no servidor com os parâmetros (NomeEvento, TabelaSchemeCriada)
-  `server:registerScheme('Movimentacao', schemeMovimentacao)`
+  Passo 4: registre o scheme no servidor com os parâmetros (nomeEvento, tabelaSchemeCriada)
+  `server:registerScheme('movimentacao', schemeMovimentacao)`
 
   Passo 5: defina um callback para essa mensagem no servidor
-  `server:onReceive('Movimentacao', function(data, client)
+  `server:onReceive('movimentacao', function(data, client)
      print(data)
    end`
 
@@ -151,11 +151,11 @@ Dados e Semântica
   Passo 1: importe a biblioteca
   Passo 2: inicialize o objeto do cliente 
   Passo 3: crie um scheme
-  Passo 4: registre o scheme no cliente com os parâmetros (NomeEvento, TabelaSchemeCriada)
-  `client:registerScheme('Movimentacao', schemeMovimentacao)`
+  Passo 4: registre o scheme no cliente com os parâmetros (nomeEvento, tabelaSchemeCriada)
+  `client:registerScheme('movimentacao', schemeMovimentacao)`
 
   Passo 5: defina um callback para essa mensagem no servidor, pkg é uma tabela com o conteúdo da mensagem
-  `client:onReceive('Movimentacao', function(pkg)
+  `client:onReceive('movimentacao', function(pkg)
      print(pkg.content)
    end`
 
@@ -167,7 +167,11 @@ Dados e Semântica
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   Para enviar uma mensagem do cliente para o servidor faça:
   Passo 1: importe a biblioteca
-  Passo 2: inicialize o objeto do servidor   
+  Passo 2: inicialize o objeto do cliente
+  Passo 3: Envie a mensagem para o servidor com os seguintes parâmetros (nomeEvento, mensagem)
+   `client:send('moviementacao', mensagem)``
+  
+  Um detalhe importante é que para o servidor interpretar a sua mensagem, ela deve estar devidamente registrada como um scheme nos dois lados, cliente e servidor.
 
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   Para enviar uma mensagem do servidor para os clientes conectados faça:
