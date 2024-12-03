@@ -149,7 +149,20 @@ Dados e Semântica
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   Para receber uma mensagem no cliente faça:
   Passo 1: importe a biblioteca
-  Passo 2: inicialize o objeto do servidor      
+  Passo 2: inicialize o objeto do cliente 
+  Passo 3: crie um scheme
+  Passo 4: registre o scheme no cliente com os parâmetros (NomeEvento, TabelaSchemeCriada)
+  `client:registerScheme('Movimentacao', schemeMovimentacao)`
+
+  Passo 5: defina um callback para essa mensagem no servidor, pkg é uma tabela com o conteúdo da mensagem
+  `client:onReceive('Movimentacao', function(pkg)
+     print(pkg.content)
+   end`
+
+  Passo 6: ative o cliente
+  `function love.update(dt)
+    client:update(dt)
+   end`
 
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   Para enviar uma mensagem do cliente para o servidor faça:
