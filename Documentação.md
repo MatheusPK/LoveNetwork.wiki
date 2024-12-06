@@ -71,6 +71,11 @@ Arquitetura
 	• Client: Lida com as conexões ao servidor, gerenciamento de eventos de rede e envio de dados.
 	• Server: Responsável por aceitar conexões, monitorar os clientes conectados e processar os dados recebidos.
 
+Abaixo está a modelagem de cada ums dos componentes, incluindo métodos/propriedades publicas e privadas, onde os métodos públicos serão descritos em outra seção
+
+<img width="256" alt="Captura de Tela 2024-12-06 às 20 53 22" src="https://github.com/user-attachments/assets/62aafa48-fbb6-4509-a03b-a35c0a9349da">
+<img width="258" alt="Captura de Tela 2024-12-06 às 20 53 40" src="https://github.com/user-attachments/assets/421506c9-442f-4ac6-8d7b-48c5b9e53c84">
+
 Dados e Semântica
 
 	• Comunicação é feita via sockets UDP, otimizando a troca de dados com baixa sobrecarga.
